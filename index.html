@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d18">
+<title>ZNVT.HOUSE</title>
+<style>
+:root{color-scheme:dark;--bg:#080d18;--panel:#111a2b;--panel2:#17243a;--blue:#36a3ff;--muted:#91a2ba;--line:#263650}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#102b4b 0,transparent 35%),var(--bg);color:#f4f8ff;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{padding:22px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:0;background:#080d18ed;backdrop-filter:blur(12px);z-index:5}
+.brand{font-size:21px;font-weight:800;letter-spacing:1.5px}.brand span{color:var(--blue)}.status{color:#9ed3ff;font-size:12px}
+.layout{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 70px)}nav{padding:20px;border-right:1px solid var(--line)}nav button{display:block;width:100%;text-align:left;background:transparent;color:#c5d2e5;border:0;padding:13px;border-radius:10px;margin:3px 0;font-size:15px}nav button.active,nav button:active{background:#17385c;color:white}main{padding:26px;max-width:1100px;width:100%;margin:auto}h1{font-size:30px;margin:0 0 8px}p.sub{color:var(--muted);margin:0 0 24px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.card{background:linear-gradient(145deg,var(--panel),#0d1523);border:1px solid var(--line);border-radius:16px;padding:18px;min-height:130px}.card h3{margin:0 0 9px}.muted{color:var(--muted);font-size:13px}.pill{display:inline-block;margin-top:14px;padding:6px 9px;border-radius:20px;background:#25344a;color:#c5d8ef;font-size:12px}.section{display:none}.section.active{display:block}.action{background:#147bd1;color:white;border:0;padding:10px 14px;border-radius:9px;font-weight:650}.action:active{opacity:.75}input{background:#0b1422;color:white;border:1px solid var(--line);padding:12px;border-radius:9px;min-width:0}li{padding:9px 0;border-bottom:1px solid var(--line)}li button{margin-left:8px}.empty{color:var(--muted);padding:16px 0}
+@media(max-width:700px){.layout{display:block}nav{display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px;gap:5px}nav button{white-space:nowrap;width:auto;padding:11px}main{padding:20px 15px}header{padding:16px}}
+</style>
+</head>
+<body>
+<header><div class="brand">ZNVT<span>.</span>HOUSE</div><div class="status">● CENTRAL DOMÉSTICA</div></header>
+<div class="layout">
+<nav aria-label="Navegação">
+<button class="active" data-page="inicio">⌂ Início</button>
+<button data-page="seguranca">▣ Segurança</button>
+<button data-page="luzes">✦ Iluminação</button>
+<button data-page="aspirador">◉ Aspirador</button>
+<button data-page="tv">▣ Televisão</button>
+<button data-page="clima">❄ Climatização</button>
+<button data-page="compras">☷ Compras</button>
+<button data-page="calendario">▦ Calendário</button>
+</nav>
+<main>
+<section id="inicio" class="section active"><h1>Bem-vindo a casa.</h1><p class="sub">O centro de controlo da tua casa, num só lugar.</p><div class="grid">
+<div class="card"><h3>▣ Segurança</h3><div class="muted">Câmaras Tapo</div><span class="pill">Integração por configurar</span></div>
+<div class="card"><h3>✦ Iluminação</h3><div class="muted">LEDs e lâmpadas Tapo</div><span class="pill">Integração por configurar</span></div>
+<div class="card"><h3>◉ Aspirador</h3><div class="muted">Dreame</div><span class="pill">Integração por configurar</span></div>
+<div class="card"><h3>▣ Televisão</h3><div class="muted">LG OLED</div><span class="pill">Integração por configurar</span></div>
+<div class="card"><h3>❄ Climatização</h3><div class="muted">Ar condicionado GREE</div><span class="pill">Integração por configurar</span></div>
+<div class="card"><h3>☷ Lista de compras</h3><div class="muted" id="home-count">A tua lista familiar</div><button class="action" data-go="compras">Abrir lista</button></div>
+</div></section>
+<section id="seguranca" class="section"><h1>Segurança</h1><p class="sub">As tuas câmaras Tapo.</p><div class="card"><h3>Câmaras Tapo</h3><p class="muted">A ligação às câmaras ainda não está configurada. Por segurança, não introduzas aqui palavras-passe.</p><span class="pill">Integração por configurar</span></div></section>
+<section id="luzes" class="section"><h1>Iluminação</h1><p class="sub">LEDs e lâmpadas Tapo.</p><div class="card"><h3>Iluminação Tapo</h3><p class="muted">Os controlos reais ficam disponíveis depois de configurar a integração segura.</p><span class="pill">Integração por configurar</span></div></section>
+<section id="aspirador" class="section"><h1>Aspirador</h1><div class="card"><h3>Dreame</h3><p class="muted">Integração por configurar.</p></div></section>
+<section id="tv" class="section"><h1>Televisão</h1><div class="card"><h3>LG OLED</h3><p class="muted">Integração por configurar.</p></div></section>
+<section id="clima" class="section"><h1>Climatização</h1><div class="card"><h3>Ar condicionado GREE</h3><p class="muted">Integração por configurar.</p></div></section>
+<section id="compras" class="section"><h1>Lista de compras</h1><p class="sub">Lista familiar — sem gestão de despesas.</p><form id="shopping-form" style="display:flex;gap:8px;flex-wrap:wrap"><input id="item-input" placeholder="Adicionar produto..." aria-label="Nome do produto" required><button class="action" type="submit">Adicionar</button></form><ul id="shopping-list" style="padding-left:20px"></ul><div id="shopping-empty" class="empty">Ainda não há produtos na lista.</div></section>
+<section id="calendario" class="section"><h1>Calendário familiar</h1><p class="sub">Organização dos eventos da família.</p><div class="card"><p class="muted">O calendário será desenvolvido numa próxima etapa.</p></div></section>
+</main></div>
+<script>
+const navButtons=[...document.querySelectorAll('nav button')];
+function showPage(id){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===id));navButtons.forEach(b=>b.classList.toggle('active',b.dataset.page===id));}
+navButtons.forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.go)));
+const form=document.getElementById('shopping-form'),input=document.getElementById('item-input'),list=document.getElementById('shopping-list'),empty=document.getElementById('shopping-empty');
+let items=[];try{items=JSON.parse(localStorage.getItem('znvt-shopping')||'[]')}catch(e){items=[]}
+function render(){list.replaceChildren();items.forEach((item,index)=>{const li=document.createElement('li');const label=document.createElement('span');label.textContent=item.name; if(item.done)label.style.textDecoration='line-through';const done=document.createElement('button');done.className='action';done.type='button';done.textContent=item.done?'Repor':'Comprado';done.addEventListener('click',()=>{items[index].done=!items[index].done;save()});const del=document.createElement('button');del.className='action';del.type='button';del.textContent='Apagar';del.addEventListener('click',()=>{items.splice(index,1);save()});li.append(label,done,del);list.append(li)});empty.hidden=items.length>0;document.getElementById('home-count').textContent=items.length+' produto(s) na lista';}
+function save(){try{localStorage.setItem('znvt-shopping',JSON.stringify(items))}catch(e){}render()}
+form.addEventListener('submit',e=>{e.preventDefault();const name=input.value.trim();if(!name)return;items.push({name,done:false});input.value='';save();input.focus()});render();
+</script>
+</body></html>
