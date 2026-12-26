@@ -29,26 +29,42 @@ header{padding:22px 20px;border-bottom:1px solid var(--line);display:flex;justif
 </nav>
 <main>
 <section id="inicio" class="section active"><h1>Bem-vindo a casa.</h1><p class="sub">O centro de controlo da tua casa, num só lugar.</p><div class="grid">
-<div class="card"><h3>▣ Segurança</h3><div class="muted">Câmaras Tapo</div><span class="pill">Integração por configurar</span></div>
-<div class="card"><h3>✦ Iluminação</h3><div class="muted">LEDs e lâmpadas Tapo</div><span class="pill">Integração por configurar</span></div>
-<div class="card"><h3>◉ Aspirador</h3><div class="muted">Dreame</div><span class="pill">Integração por configurar</span></div>
-<div class="card"><h3>▣ Televisão</h3><div class="muted">LG OLED</div><span class="pill">Integração por configurar</span></div>
-<div class="card"><h3>❄ Climatização</h3><div class="muted">Ar condicionado GREE</div><span class="pill">Integração por configurar</span></div>
+<div class="card"><h3>▣ Segurança</h3><div class="muted">Câmaras Tapo</div><button class="pill setup-btn" type="button" data-device="Câmaras Tapo">Integração por configurar</button></div>
+<div class="card"><h3>✦ Iluminação</h3><div class="muted">LEDs e lâmpadas Tapo</div><button class="pill setup-btn" type="button" data-device="Iluminação Tapo">Integração por configurar</button></div>
+<div class="card"><h3>◉ Aspirador</h3><div class="muted">Dreame</div><button class="pill setup-btn" type="button" data-device="Aspirador Dreame">Integração por configurar</button></div>
+<div class="card"><h3>▣ Televisão</h3><div class="muted">LG OLED</div><button class="pill setup-btn" type="button" data-device="Televisão LG OLED">Integração por configurar</button></div>
+<div class="card"><h3>❄ Climatização</h3><div class="muted">Ar condicionado GREE</div><button class="pill setup-btn" type="button" data-device="Ar condicionado GREE">Integração por configurar</button></div>
 <div class="card"><h3>☷ Lista de compras</h3><div class="muted" id="home-count">A tua lista familiar</div><button class="action" data-go="compras">Abrir lista</button></div>
 </div></section>
-<section id="seguranca" class="section"><h1>Segurança</h1><p class="sub">As tuas câmaras Tapo.</p><div class="card"><h3>Câmaras Tapo</h3><p class="muted">A ligação às câmaras ainda não está configurada. Por segurança, não introduzas aqui palavras-passe.</p><span class="pill">Integração por configurar</span></div></section>
-<section id="luzes" class="section"><h1>Iluminação</h1><p class="sub">LEDs e lâmpadas Tapo.</p><div class="card"><h3>Iluminação Tapo</h3><p class="muted">Os controlos reais ficam disponíveis depois de configurar a integração segura.</p><span class="pill">Integração por configurar</span></div></section>
+<section id="seguranca" class="section"><h1>Segurança</h1><p class="sub">As tuas câmaras Tapo.</p><div class="card"><h3>Câmaras Tapo</h3><p class="muted">A ligação às câmaras ainda não está configurada. Por segurança, não introduzas aqui palavras-passe.</p><button class="pill setup-btn" type="button" data-device="Câmaras Tapo">Integração por configurar</button></div></section>
+<section id="luzes" class="section"><h1>Iluminação</h1><p class="sub">LEDs e lâmpadas Tapo.</p><div class="card"><h3>Iluminação Tapo</h3><p class="muted">Os controlos reais ficam disponíveis depois de configurar a integração segura.</p><button class="pill setup-btn" type="button" data-device="Iluminação Tapo">Integração por configurar</button></div></section>
 <section id="aspirador" class="section"><h1>Aspirador</h1><div class="card"><h3>Dreame</h3><p class="muted">Integração por configurar.</p></div></section>
 <section id="tv" class="section"><h1>Televisão</h1><div class="card"><h3>LG OLED</h3><p class="muted">Integração por configurar.</p></div></section>
 <section id="clima" class="section"><h1>Climatização</h1><div class="card"><h3>Ar condicionado GREE</h3><p class="muted">Integração por configurar.</p></div></section>
 <section id="compras" class="section"><h1>Lista de compras</h1><p class="sub">Lista familiar — sem gestão de despesas.</p><form id="shopping-form" style="display:flex;gap:8px;flex-wrap:wrap"><input id="item-input" placeholder="Adicionar produto..." aria-label="Nome do produto" required><button class="action" type="submit">Adicionar</button></form><ul id="shopping-list" style="padding-left:20px"></ul><div id="shopping-empty" class="empty">Ainda não há produtos na lista.</div></section>
 <section id="calendario" class="section"><h1>Calendário familiar</h1><p class="sub">Organização dos eventos da família.</p><div class="card"><p class="muted">O calendário será desenvolvido numa próxima etapa.</p></div></section>
 </main></div>
+<dialog id="setup-dialog" style="background:#111a2b;color:#f4f8ff;border:1px solid #36a3ff;border-radius:16px;padding:22px;max-width: min(92vw,460px)">
+  <h2 id="setup-title">Configurar integração</h2>
+  <p id="setup-message" class="muted"></p>
+  <p class="muted">Para controlar equipamentos reais, precisamos primeiro de configurar o Home Assistant e a integração correspondente. Ainda não há ligação ativa a nenhum aparelho.</p>
+  <p><a href="https://www.home-assistant.io/" target="_blank" rel="noopener" style="color:#36a3ff">Abrir Home Assistant</a></p>
+  <button class="action" id="close-setup" type="button">Fechar</button>
+</dialog>
 <script>
 const navButtons=[...document.querySelectorAll('nav button')];
 function showPage(id){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===id));navButtons.forEach(b=>b.classList.toggle('active',b.dataset.page===id));}
 navButtons.forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.go)));
+const setupDialog=document.getElementById('setup-dialog');
+document.querySelectorAll('.setup-btn').forEach(b=>b.addEventListener('click',()=>{
+  const device=b.dataset.device || 'Equipamento';
+  document.getElementById('setup-title').textContent='Configurar: '+device;
+  document.getElementById('setup-message').textContent='A integração de '+device+' ainda não está ativa. Este botão abre as informações de configuração; não liga nem controla o aparelho.';
+  setupDialog.showModal();
+}));
+document.getElementById('close-setup').addEventListener('click',()=>setupDialog.close());
+setupDialog.addEventListener('click',e=>{if(e.target===setupDialog)setupDialog.close()});
 const form=document.getElementById('shopping-form'),input=document.getElementById('item-input'),list=document.getElementById('shopping-list'),empty=document.getElementById('shopping-empty');
 let items=[];try{items=JSON.parse(localStorage.getItem('znvt-shopping')||'[]')}catch(e){items=[]}
 function render(){list.replaceChildren();items.forEach((item,index)=>{const li=document.createElement('li');const label=document.createElement('span');label.textContent=item.name; if(item.done)label.style.textDecoration='line-through';const done=document.createElement('button');done.className='action';done.type='button';done.textContent=item.done?'Repor':'Comprado';done.addEventListener('click',()=>{items[index].done=!items[index].done;save()});const del=document.createElement('button');del.className='action';del.type='button';del.textContent='Apagar';del.addEventListener('click',()=>{items.splice(index,1);save()});li.append(label,done,del);list.append(li)});empty.hidden=items.length>0;document.getElementById('home-count').textContent=items.length+' produto(s) na lista';}
