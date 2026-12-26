@@ -36,9 +36,32 @@ header{padding:22px 20px;border-bottom:1px solid var(--line);display:flex;justif
 .event-dialog{width:min(92vw,480px);max-height:90vh;overflow:auto;background:#111a2b;color:#f4f8ff;border:1px solid #36a3ff;border-radius:18px;padding:22px}
 .event-dialog::backdrop{background:#020711c9;backdrop-filter:blur(4px)}.event-dialog form{display:flex;flex-direction:column;gap:9px}.event-dialog-head{justify-content:space-between;margin-bottom:8px}.event-dialog h2{margin:0 0 5px}.event-dialog label{font-size:13px;color:#c5d2e5;margin-top:5px}.event-dialog input,.event-dialog select,.event-dialog textarea{width:100%;font:inherit;background:#0b1422;color:white;border:1px solid var(--line);border-radius:9px;padding:11px}.photo-thumb{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;margin-bottom:10px}.photo-card{min-height:0}.photo-card h3{margin:0 0 5px}.photo-card p{margin:0;color:var(--muted);font-size:12px}.event-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.event-form-actions{justify-content:flex-end;margin-top:10px}.empty-agenda{color:var(--muted);font-size:14px;padding:16px 0}
 @media(max-width:600px){.calendar-bottom{grid-template-columns:1fr}.calendar-legend{flex-direction:row;flex-wrap:wrap;padding:4px}.calendar-day{min-height:67px;padding:4px 3px}.day-event{font-size:9px;padding:2px 3px}.calendar-card{padding:5px}.calendar-weekdays span{font-size:10px}.calendar-heading h2{min-width:145px;font-size:18px}.calendar-toolbar{align-items:flex-start}.calendar-tools{margin-left:auto}.agenda-item{flex-wrap:wrap}.agenda-actions{width:100%;padding-left:70px}}
+
+/* Ecrã de entrada de demonstração — não é segurança real. */
+#demo-lock{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 50% 0%,#12345a 0,transparent 55%),#060b14}
+#demo-lock[hidden]{display:none}
+.lock-card{width:min(100%,390px);padding:28px;background:#111a2b;border:1px solid #2b5b88;border-radius:20px;box-shadow:0 20px 70px #0009;text-align:center}
+.lock-logo{font-size:25px;font-weight:850;letter-spacing:1.5px;margin-bottom:8px}.lock-logo span{color:#36a3ff}
+.lock-card p{color:#91a2ba;font-size:14px;line-height:1.5}
+.lock-card input{width:100%;margin:12px 0}
+.lock-card button{width:100%;padding:12px}
+#lock-error{color:#ff9b9b;min-height:20px;font-size:13px}
+.demo-warning{margin:12px 0 0;padding:10px;border:1px solid #725b27;border-radius:10px;background:#302713;color:#f4d58c;font-size:12px;line-height:1.4}
+
 </style>
 </head>
 <body>
+<div id="demo-lock">
+  <form class="lock-card" id="demo-lock-form">
+    <div class="lock-logo">ZNVT<span>.</span>HOUSE</div>
+    <p>Introduz a palavra-passe para entrar no painel.</p>
+    <label for="demo-password" class="muted">Palavra-passe</label>
+    <input id="demo-password" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Palavra-passe" required>
+    <button class="action" type="submit">Entrar</button>
+    <div id="lock-error" role="alert"></div>
+    <div class="demo-warning">MODO DE TESTE: esta palavra-passe está no código público e não protege a casa nem os equipamentos reais. Não ligar controlos reais nesta versão.</div>
+  </form>
+</div>
 <header><div class="brand">ZNVT<span>.</span>HOUSE</div><div class="status">● CENTRAL DOMÉSTICA</div></header>
 <div class="layout">
 <nav aria-label="Navegação">
@@ -107,6 +130,22 @@ header{padding:22px 20px;border-bottom:1px solid var(--line);display:flex;justif
   <button class="action" id="close-setup" type="button">Fechar</button>
 </dialog>
 <script>
+// Palavra-passe temporária apenas para testar o ecrã. Não é autenticação segura.
+const DEMO_PASSWORD = '1721';
+const lockForm = document.getElementById('demo-lock-form');
+const lockScreen = document.getElementById('demo-lock');
+if (sessionStorage.getItem('znvt-demo-unlocked') === 'yes') lockScreen.hidden = true;
+lockForm.addEventListener('submit', event => {
+  event.preventDefault();
+  const entered = document.getElementById('demo-password').value;
+  if (entered === DEMO_PASSWORD) {
+    sessionStorage.setItem('znvt-demo-unlocked', 'yes');
+    lockScreen.hidden = true;
+  } else {
+    document.getElementById('lock-error').textContent = 'Palavra-passe incorreta. Tenta novamente.';
+    document.getElementById('demo-password').select();
+  }
+});
 const navButtons=[...document.querySelectorAll('nav button')];
 function showPage(id){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===id));navButtons.forEach(b=>b.classList.toggle('active',b.dataset.page===id));}
 navButtons.forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
