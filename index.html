@@ -48,6 +48,7 @@ header{padding:22px 20px;border-bottom:1px solid var(--line);display:flex;justif
 <button data-page="aspirador">◉ Aspirador</button>
 <button data-page="tv">▣ Televisão</button>
 <button data-page="clima">❄ Climatização</button>
+<button data-page="shelly">⚡ Interruptores Shelly</button>
 <button data-page="compras">☷ Compras</button>
 <button data-page="calendario">▦ Calendário</button>
 <button data-page="fotografias">▧ Fotografias</button>
@@ -59,6 +60,7 @@ header{padding:22px 20px;border-bottom:1px solid var(--line);display:flex;justif
 <div class="card"><h3>◉ Aspirador</h3><div class="muted">Dreame</div><button class="pill setup-btn" type="button" data-device="Aspirador Dreame">Integração por configurar</button></div>
 <div class="card"><h3>▣ Televisão</h3><div class="muted">LG OLED</div><button class="pill setup-btn" type="button" data-device="Televisão LG OLED">Integração por configurar</button></div>
 <div class="card"><h3>❄ Climatização</h3><div class="muted">Ar condicionado GREE</div><button class="pill setup-btn" type="button" data-device="Ar condicionado GREE">Integração por configurar</button></div>
+<div class="card"><h3>⚡ Interruptores Shelly</h3><div class="muted">Interruptores inteligentes</div><button class="pill" type="button" data-go="shelly">Abrir interruptores</button></div>
 <div class="card"><h3>☷ Lista de compras</h3><div class="muted" id="home-count">A tua lista familiar</div><button class="action" data-go="compras">Abrir lista</button></div>
 </div></section>
 <section id="seguranca" class="section"><h1>Segurança</h1><p class="sub">As tuas câmaras Tapo.</p><div class="card"><h3>Câmaras Tapo</h3><p class="muted">A ligação às câmaras ainda não está configurada. Por segurança, não introduzas aqui palavras-passe.</p><button class="pill setup-btn" type="button" data-device="Câmaras Tapo">Integração por configurar</button></div></section>
@@ -66,6 +68,7 @@ header{padding:22px 20px;border-bottom:1px solid var(--line);display:flex;justif
 <section id="aspirador" class="section"><h1>Aspirador</h1><div class="card"><h3>Dreame</h3><p class="muted">Integração por configurar.</p></div></section>
 <section id="tv" class="section"><h1>Televisão</h1><div class="card"><h3>LG OLED</h3><p class="muted">Integração por configurar.</p></div></section>
 <section id="clima" class="section"><h1>Climatização</h1><div class="card"><h3>Ar condicionado GREE</h3><p class="muted">Integração por configurar.</p></div></section>
+<section id="shelly" class="section"><h1>Interruptores Shelly</h1><p class="sub">Controla e acompanha os interruptores inteligentes da casa.</p><div class="grid"><div class="card"><h3>⚡ Interruptores Shelly</h3><p class="muted">Os controlos reais ficam disponíveis depois de configurar a integração segura.</p><span class="pill">Integração por configurar</span></div></div><p class="muted">Ainda não existe ligação ativa aos interruptores. Não são enviados comandos reais por esta página.</p><p><a href="https://www.shelly.com/" target="_blank" rel="noopener" style="color:#36a3ff">Site oficial da Shelly</a></p></section>
 <section id="compras" class="section"><h1>Lista de compras</h1><p class="sub">Lista familiar — sem gestão de despesas.</p><form id="shopping-form" style="display:flex;gap:8px;flex-wrap:wrap"><input id="item-input" placeholder="Adicionar produto..." aria-label="Nome do produto" required><button class="action" type="submit">Adicionar</button></form><ul id="shopping-list" style="padding-left:20px"></ul><div id="shopping-empty" class="empty">Ainda não há produtos na lista.</div></section>
 <section id="calendario" class="section">
 <h1>Calendário</h1><p class="sub">A vida da família e as próximas provas, tudo organizado num só lugar.</p>
