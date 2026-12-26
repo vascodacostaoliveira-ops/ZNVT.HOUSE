@@ -34,7 +34,7 @@ header{padding:22px 20px;border-bottom:1px solid var(--line);display:flex;justif
 .agenda-actions{display:flex;gap:6px;flex-wrap:wrap}.agenda-actions button{font-size:11px;padding:6px 8px}
 .calendar-legend{display:flex;flex-direction:column;gap:10px;color:var(--muted);font-size:12px;padding:15px 8px}.calendar-legend span{white-space:nowrap}.legend-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;background:#a4b7ce}.legend-dot.sport{background:#36a3ff}.legend-dot.training{background:#62d69a}.legend-dot.other{background:#c49bff}
 .event-dialog{width:min(92vw,480px);max-height:90vh;overflow:auto;background:#111a2b;color:#f4f8ff;border:1px solid #36a3ff;border-radius:18px;padding:22px}
-.event-dialog::backdrop{background:#020711c9;backdrop-filter:blur(4px)}.event-dialog form{display:flex;flex-direction:column;gap:9px}.event-dialog-head{justify-content:space-between;margin-bottom:8px}.event-dialog h2{margin:0 0 5px}.event-dialog label{font-size:13px;color:#c5d2e5;margin-top:5px}.event-dialog input,.event-dialog select,.event-dialog textarea{width:100%;font:inherit;background:#0b1422;color:white;border:1px solid var(--line);border-radius:9px;padding:11px}.event-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.event-form-actions{justify-content:flex-end;margin-top:10px}.empty-agenda{color:var(--muted);font-size:14px;padding:16px 0}
+.event-dialog::backdrop{background:#020711c9;backdrop-filter:blur(4px)}.event-dialog form{display:flex;flex-direction:column;gap:9px}.event-dialog-head{justify-content:space-between;margin-bottom:8px}.event-dialog h2{margin:0 0 5px}.event-dialog label{font-size:13px;color:#c5d2e5;margin-top:5px}.event-dialog input,.event-dialog select,.event-dialog textarea{width:100%;font:inherit;background:#0b1422;color:white;border:1px solid var(--line);border-radius:9px;padding:11px}.photo-thumb{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;margin-bottom:10px}.photo-card{min-height:0}.photo-card h3{margin:0 0 5px}.photo-card p{margin:0;color:var(--muted);font-size:12px}.event-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.event-form-actions{justify-content:flex-end;margin-top:10px}.empty-agenda{color:var(--muted);font-size:14px;padding:16px 0}
 @media(max-width:600px){.calendar-bottom{grid-template-columns:1fr}.calendar-legend{flex-direction:row;flex-wrap:wrap;padding:4px}.calendar-day{min-height:67px;padding:4px 3px}.day-event{font-size:9px;padding:2px 3px}.calendar-card{padding:5px}.calendar-weekdays span{font-size:10px}.calendar-heading h2{min-width:145px;font-size:18px}.calendar-toolbar{align-items:flex-start}.calendar-tools{margin-left:auto}.agenda-item{flex-wrap:wrap}.agenda-actions{width:100%;padding-left:70px}}
 </style>
 </head>
@@ -50,6 +50,7 @@ header{padding:22px 20px;border-bottom:1px solid var(--line);display:flex;justif
 <button data-page="clima">❄ Climatização</button>
 <button data-page="compras">☷ Compras</button>
 <button data-page="calendario">▦ Calendário</button>
+<button data-page="fotografias">▧ Fotografias</button>
 </nav>
 <main>
 <section id="inicio" class="section active"><h1>Bem-vindo a casa.</h1><p class="sub">O centro de controlo da tua casa, num só lugar.</p><div class="grid">
@@ -81,6 +82,7 @@ header{padding:22px 20px;border-bottom:1px solid var(--line);display:flex;justif
   <div class="calendar-legend"><span><i class="legend-dot family"></i> Família</span><span><i class="legend-dot sport"></i> Provas</span><span><i class="legend-dot training"></i> Treinos</span><span><i class="legend-dot other"></i> Outros</span></div>
 </div>
 </section>
+<section id="fotografias" class="section"><h1>Galeria de fotografias</h1><p class="sub">Recordações das provas, treinos e momentos em família.</p><div id="photo-gallery" class="grid"></div><p id="photo-empty" class="empty">Ainda não há fotografias. Adiciona uma fotografia ao criares ou editares um evento.</p></section>
 <dialog id="event-dialog" class="event-dialog">
 <form id="event-form">
   <div class="event-dialog-head"><div><h2 id="event-dialog-title">Novo evento</h2><p class="muted">Adiciona um momento importante ao calendário.</p></div><button class="calendar-icon" id="event-close" type="button" aria-label="Fechar">×</button></div>
@@ -89,6 +91,7 @@ header{padding:22px 20px;border-bottom:1px solid var(--line);display:flex;justif
   <label for="event-category">Tipo de evento</label><select id="event-category"><option value="family">Família</option><option value="sport">Prova desportiva</option><option value="training">Treino</option><option value="other">Outro</option></select>
   <label for="event-location">Local (opcional)</label><input id="event-location" maxlength="100" placeholder="Ex.: Águeda">
   <label for="event-notes">Notas (opcional)</label><textarea id="event-notes" maxlength="500" rows="3" placeholder="Informações adicionais..."></textarea>
+  <label for="event-photo">Fotografia (opcional)</label><input id="event-photo" type="file" accept="image/*"> <p class="muted" id="photo-help">A fotografia será reduzida para ocupar menos espaço neste dispositivo.</p><div id="photo-current" class="muted"></div>
   <div class="event-form-actions"><button class="calendar-today" id="event-cancel" type="button">Cancelar</button><button class="action" type="submit">Guardar evento</button></div>
 </form>
 </dialog>
@@ -128,7 +131,7 @@ if(!monthLabel||!daysBox)return;
 const today=new Date();today.setHours(0,0,0,0);
 let shown=new Date(today.getFullYear(),today.getMonth(),1),selected=new Date(today);
 let events=[];try{events=JSON.parse(localStorage.getItem('znvt-calendar-events')||'[]');if(!Array.isArray(events))events=[]}catch(e){events=[]}
-let editingId=null;
+let editingId=null;let pendingPhoto=null;
 const pad=n=>String(n).padStart(2,'0'),key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const labels={family:'Família',sport:'Prova',training:'Treino',other:'Outro'};
@@ -148,7 +151,7 @@ events.filter(e=>e.date===key(d)).sort((a,b)=>(a.time||'').localeCompare(b.time|
 const count=events.filter(e=>e.date===key(d)).length;if(count>2){const more=document.createElement('span');more.className='day-event';more.textContent='+'+(count-2)+' mais';cell.append(more)}
 cell.addEventListener('click',()=>{selected=d;if(d.getMonth()!==shown.getMonth())shown=new Date(d.getFullYear(),d.getMonth(),1);render()});daysBox.append(cell);
 }
-renderAgenda();
+renderAgenda();renderGallery();
 }
 function renderAgenda(){
 const dayEvents=events.filter(e=>e.date===key(selected)).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
@@ -160,7 +163,7 @@ dayEvents.forEach(e=>{
 const item=document.createElement('div');item.className='agenda-item';
 const time=document.createElement('div');time.className='agenda-time';time.textContent=e.time||'Dia todo';
 const info=document.createElement('div');info.className='agenda-info';const title=document.createElement('strong');title.textContent=e.title;info.append(title);
-if(e.location||e.notes){const detail=document.createElement('p');detail.textContent=[e.location,e.notes].filter(Boolean).join(' · ');info.append(detail)}
+if(e.location||e.notes){const detail=document.createElement('p');detail.textContent=[e.location,e.notes].filter(Boolean).join(' · ');info.append(detail)}if(e.photo){const photo=document.createElement('p');photo.textContent='📷 Tem fotografia';info.append(photo)}
 const tag=document.createElement('span');tag.className='agenda-tag '+e.category;tag.textContent=labels[e.category]||'Outro';
 const actions=document.createElement('div');actions.className='agenda-actions';
 const edit=document.createElement('button');edit.className='calendar-today';edit.type='button';edit.textContent='Editar';edit.addEventListener('click',()=>openEditor(e));
@@ -168,18 +171,21 @@ const del=document.createElement('button');del.className='calendar-today';del.ty
 actions.append(edit,del);item.append(time,info,tag,actions);agenda.append(item);
 });
 }
+function renderGallery(){const box=byId('photo-gallery');box.replaceChildren();const photos=events.filter(e=>e.photo).sort((a,b)=>b.date.localeCompare(a.date));byId('photo-empty').hidden=photos.length>0;photos.forEach(e=>{const card=document.createElement('article');card.className='card photo-card';const img=document.createElement('img');img.className='photo-thumb';img.src=e.photo;img.alt='Fotografia: '+e.title;const title=document.createElement('h3');title.textContent=e.title;const meta=document.createElement('p');meta.textContent=parse(e.date).toLocaleDateString('pt-PT')+(e.location?' · '+e.location:'');card.append(img,title,meta);box.append(card)})}
 function openEditor(e){
-editingId=e?e.id:null;byId('event-dialog-title').textContent=e?'Editar evento':'Novo evento';
+editingId=e?e.id:null;pendingPhoto=e?.photo||null;byId('event-dialog-title').textContent=e?'Editar evento':'Novo evento';
 byId('event-name').value=e?.title||'';byId('event-date').value=e?.date||key(selected);byId('event-time').value=e?.time||'';
-byId('event-category').value=e?.category||'family';byId('event-location').value=e?.location||'';byId('event-notes').value=e?.notes||'';
+byId('event-category').value=e?.category||'family';byId('event-location').value=e?.location||'';byId('event-notes').value=e?.notes||'';byId('event-photo').value='';byId('photo-current').textContent=pendingPhoto?'Já existe uma fotografia associada. Escolhe outra para a substituir.':'';
 byId('event-dialog').showModal();byId('event-name').focus();
 }
 byId('event-add').addEventListener('click',()=>openEditor(null));
 byId('event-close').addEventListener('click',()=>byId('event-dialog').close());
 byId('event-cancel').addEventListener('click',()=>byId('event-dialog').close());
-byId('event-form').addEventListener('submit',e=>{
+function compressPhoto(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onerror=reject;reader.onload=()=>{const img=new Image();img.onerror=reject;img.onload=()=>{const scale=Math.min(1,1200/Math.max(img.width,img.height));const canvas=document.createElement('canvas');canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);resolve(canvas.toDataURL('image/jpeg',0.72))};img.src=reader.result};reader.readAsDataURL(file)})}
+byId('event-form').addEventListener('submit',async e=>{
 e.preventDefault();const title=byId('event-name').value.trim(),date=byId('event-date').value;if(!title||!date)return;
-const entry={id:editingId||('evt-'+Date.now()+'-'+Math.random().toString(36).slice(2,7)),title,date,time:byId('event-time').value,category:byId('event-category').value,location:byId('event-location').value.trim(),notes:byId('event-notes').value.trim()};
+const file=byId('event-photo').files[0];if(file){if(!file.type.startsWith('image/')){alert('Escolhe um ficheiro de imagem.');return}try{pendingPhoto=await compressPhoto(file)}catch(err){alert('Não foi possível carregar esta fotografia.');return}}
+const entry={id:editingId||('evt-'+Date.now()+'-'+Math.random().toString(36).slice(2,7)),title,date,time:byId('event-time').value,category:byId('event-category').value,location:byId('event-location').value.trim(),notes:byId('event-notes').value.trim(),photo:pendingPhoto};
 if(editingId){const index=events.findIndex(x=>x.id===editingId);if(index>=0)events[index]=entry;else events.push(entry)}else events.push(entry);
 selected=parse(date);shown=new Date(selected.getFullYear(),selected.getMonth(),1);byId('event-dialog').close();save();
 });
