@@ -143,8 +143,8 @@ html,body{width:100%;max-width:100%;overflow-x:clip}body{min-width:320px}button,
 <dialog id="setup-dialog" style="background:#111a2b;color:#f4f8ff;border:1px solid #36a3ff;border-radius:16px;padding:22px;max-width: min(92vw,460px)">
   <h2 id="setup-title">Configurar integração</h2>
   <p id="setup-message" class="muted"></p>
-  <p class="muted">Para controlar equipamentos reais, precisamos primeiro de configurar o Home Assistant e a integração correspondente. Ainda não há ligação ativa a nenhum aparelho.</p>
-  <p><a href="https://www.home-assistant.io/" target="_blank" rel="noopener" style="color:#36a3ff">Abrir Home Assistant</a></p>
+  <p class="muted">Os teus equipamentos já aparecem na aplicação Google Home. O ZNVT.HOUSE ainda não tem ligação direta à tua conta Google Home. As APIs oficiais de controlo destinam-se a aplicações móveis iOS e Android; esta PWA não consegue controlá-los diretamente. Não são enviados comandos reais por esta página.</p>
+  <p><a href="https://home.google.com/" target="_blank" rel="noopener" style="color:#36a3ff">Abrir Google Home</a></p>
   <button class="action" id="close-setup" type="button">Fechar</button>
 </dialog>
 <script>
@@ -186,7 +186,7 @@ document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=
 const setupDialog=document.getElementById('setup-dialog');
 document.querySelectorAll('.setup-btn').forEach(b=>b.addEventListener('click',()=>{
   const device=b.dataset.device || 'Equipamento';
-  document.getElementById('setup-title').textContent='Configurar: '+device;
+  document.getElementById('setup-title').textContent='Google Home · '+device;
   document.getElementById('setup-message').textContent='A integração de '+device+' ainda não está ativa. Este botão abre as informações de configuração; não liga nem controla o aparelho.';
   setupDialog.showModal();
 }));
