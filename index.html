@@ -12,6 +12,30 @@ header{padding:22px 20px;border-bottom:1px solid var(--line);display:flex;justif
 .brand{font-size:21px;font-weight:800;letter-spacing:1.5px}.brand span{color:var(--blue)}.status{color:#9ed3ff;font-size:12px}
 .layout{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 70px)}nav{padding:20px;border-right:1px solid var(--line)}nav button{display:block;width:100%;text-align:left;background:transparent;color:#c5d2e5;border:0;padding:13px;border-radius:10px;margin:3px 0;font-size:15px}nav button.active,nav button:active{background:#17385c;color:white}main{padding:26px;max-width:1100px;width:100%;margin:auto}h1{font-size:30px;margin:0 0 8px}p.sub{color:var(--muted);margin:0 0 24px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.card{background:linear-gradient(145deg,var(--panel),#0d1523);border:1px solid var(--line);border-radius:16px;padding:18px;min-height:130px}.card h3{margin:0 0 9px}.muted{color:var(--muted);font-size:13px}.pill{display:inline-block;margin-top:14px;padding:6px 9px;border-radius:20px;background:#25344a;color:#c5d8ef;font-size:12px}.section{display:none}.section.active{display:block}.action{background:#147bd1;color:white;border:0;padding:10px 14px;border-radius:9px;font-weight:650}.action:active{opacity:.75}input{background:#0b1422;color:white;border:1px solid var(--line);padding:12px;border-radius:9px;min-width:0}li{padding:9px 0;border-bottom:1px solid var(--line)}li button{margin-left:8px}.empty{color:var(--muted);padding:16px 0}
 @media(max-width:700px){.layout{display:block}nav{display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px;gap:5px}nav button{white-space:nowrap;width:auto;padding:11px}main{padding:20px 15px}header{padding:16px}}
+
+/* Calendário ZNVT */
+.calendar-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:18px 0 16px;flex-wrap:wrap}
+.calendar-heading,.calendar-tools,.agenda-head,.event-dialog-head,.event-form-actions{display:flex;align-items:center;gap:10px}
+.calendar-heading h2{font-size:21px;min-width:170px;text-align:center;margin:0;text-transform:capitalize}
+.calendar-icon,.calendar-today{background:#17243a;border:1px solid var(--line);color:#eaf4ff;border-radius:10px;padding:9px 13px;font-size:19px}
+.calendar-today{font-size:14px}
+.calendar-card{background:linear-gradient(145deg,#111a2b,#0d1523);border:1px solid var(--line);border-radius:16px;padding:12px;overflow:hidden}
+.calendar-weekdays,.calendar-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.calendar-weekdays span{text-align:center;color:var(--muted);font-size:12px;font-weight:700;padding:10px 0}
+.calendar-day{min-height:91px;border:1px solid #1c2a40;background:#0c1524;color:#edf5ff;text-align:left;padding:8px 7px;border-radius:9px;margin:2px;min-width:0}
+.calendar-day.outside{opacity:.42}.calendar-day.selected{outline:2px solid var(--blue);background:#122c48}.calendar-day.today .day-number{background:var(--blue);color:#061321}
+.day-number{display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;border-radius:50%;font-size:13px}
+.day-event{display:block;margin-top:5px;padding:3px 5px;border-radius:5px;font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:#25344a;border-left:3px solid #a4b7ce}
+.day-event.sport{background:#17334b;border-color:#36a3ff}.day-event.training{background:#243b31;border-color:#62d69a}.day-event.other{background:#3a2d49;border-color:#c49bff}
+.calendar-bottom{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;margin-top:14px;align-items:start}.calendar-agenda{min-height:145px}.agenda-head{justify-content:space-between}.agenda-head h3{margin:0 0 5px}.agenda-dot{width:9px;height:9px;border-radius:50%;background:var(--blue)}
+.agenda-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+.agenda-time{min-width:58px;color:#9ed3ff;font-weight:700;font-size:13px}.agenda-info{flex:1;min-width:0}.agenda-info strong{display:block}.agenda-info p{margin:4px 0 0;color:var(--muted);font-size:12px}
+.agenda-tag{font-size:11px;padding:4px 7px;border-radius:20px;background:#25344a;white-space:nowrap}.agenda-tag.sport{background:#17334b}.agenda-tag.training{background:#243b31}.agenda-tag.other{background:#3a2d49}
+.agenda-actions{display:flex;gap:6px;flex-wrap:wrap}.agenda-actions button{font-size:11px;padding:6px 8px}
+.calendar-legend{display:flex;flex-direction:column;gap:10px;color:var(--muted);font-size:12px;padding:15px 8px}.calendar-legend span{white-space:nowrap}.legend-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;background:#a4b7ce}.legend-dot.sport{background:#36a3ff}.legend-dot.training{background:#62d69a}.legend-dot.other{background:#c49bff}
+.event-dialog{width:min(92vw,480px);max-height:90vh;overflow:auto;background:#111a2b;color:#f4f8ff;border:1px solid #36a3ff;border-radius:18px;padding:22px}
+.event-dialog::backdrop{background:#020711c9;backdrop-filter:blur(4px)}.event-dialog form{display:flex;flex-direction:column;gap:9px}.event-dialog-head{justify-content:space-between;margin-bottom:8px}.event-dialog h2{margin:0 0 5px}.event-dialog label{font-size:13px;color:#c5d2e5;margin-top:5px}.event-dialog input,.event-dialog select,.event-dialog textarea{width:100%;font:inherit;background:#0b1422;color:white;border:1px solid var(--line);border-radius:9px;padding:11px}.event-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.event-form-actions{justify-content:flex-end;margin-top:10px}.empty-agenda{color:var(--muted);font-size:14px;padding:16px 0}
+@media(max-width:600px){.calendar-bottom{grid-template-columns:1fr}.calendar-legend{flex-direction:row;flex-wrap:wrap;padding:4px}.calendar-day{min-height:67px;padding:4px 3px}.day-event{font-size:9px;padding:2px 3px}.calendar-card{padding:5px}.calendar-weekdays span{font-size:10px}.calendar-heading h2{min-width:145px;font-size:18px}.calendar-toolbar{align-items:flex-start}.calendar-tools{margin-left:auto}.agenda-item{flex-wrap:wrap}.agenda-actions{width:100%;padding-left:70px}}
 </style>
 </head>
 <body>
@@ -42,7 +66,32 @@ header{padding:22px 20px;border-bottom:1px solid var(--line);display:flex;justif
 <section id="tv" class="section"><h1>Televisão</h1><div class="card"><h3>LG OLED</h3><p class="muted">Integração por configurar.</p></div></section>
 <section id="clima" class="section"><h1>Climatização</h1><div class="card"><h3>Ar condicionado GREE</h3><p class="muted">Integração por configurar.</p></div></section>
 <section id="compras" class="section"><h1>Lista de compras</h1><p class="sub">Lista familiar — sem gestão de despesas.</p><form id="shopping-form" style="display:flex;gap:8px;flex-wrap:wrap"><input id="item-input" placeholder="Adicionar produto..." aria-label="Nome do produto" required><button class="action" type="submit">Adicionar</button></form><ul id="shopping-list" style="padding-left:20px"></ul><div id="shopping-empty" class="empty">Ainda não há produtos na lista.</div></section>
-<section id="calendario" class="section"><h1>Calendário familiar</h1><p class="sub">Organização dos eventos da família.</p><div class="card"><p class="muted">O calendário será desenvolvido numa próxima etapa.</p></div></section>
+<section id="calendario" class="section">
+<h1>Calendário</h1><p class="sub">A vida da família e as próximas provas, tudo organizado num só lugar.</p>
+<div class="calendar-toolbar">
+  <div class="calendar-heading"><button class="calendar-icon" id="cal-prev" type="button" aria-label="Mês anterior">‹</button><h2 id="cal-month-label"></h2><button class="calendar-icon" id="cal-next" type="button" aria-label="Mês seguinte">›</button></div>
+  <div class="calendar-tools"><button class="calendar-today" id="cal-today" type="button">Hoje</button><button class="action" id="event-add" type="button">＋ Novo evento</button></div>
+</div>
+<div class="calendar-card">
+  <div class="calendar-weekdays"><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span><span>Dom</span></div>
+  <div class="calendar-days" id="calendar-days"></div>
+</div>
+<div class="calendar-bottom">
+  <div class="card calendar-agenda"><div class="agenda-head"><div><h3 id="agenda-title">Eventos</h3><p class="muted" id="agenda-subtitle">Escolhe um dia no calendário.</p></div><span class="agenda-dot"></span></div><div id="agenda-events" class="agenda-events"></div></div>
+  <div class="calendar-legend"><span><i class="legend-dot family"></i> Família</span><span><i class="legend-dot sport"></i> Provas</span><span><i class="legend-dot training"></i> Treinos</span><span><i class="legend-dot other"></i> Outros</span></div>
+</div>
+</section>
+<dialog id="event-dialog" class="event-dialog">
+<form id="event-form">
+  <div class="event-dialog-head"><div><h2 id="event-dialog-title">Novo evento</h2><p class="muted">Adiciona um momento importante ao calendário.</p></div><button class="calendar-icon" id="event-close" type="button" aria-label="Fechar">×</button></div>
+  <label for="event-name">Nome do evento</label><input id="event-name" maxlength="80" placeholder="Ex.: Prova de triatlo" required>
+  <div class="event-fields"><div><label for="event-date">Data</label><input id="event-date" type="date" required></div><div><label for="event-time">Hora (opcional)</label><input id="event-time" type="time"></div></div>
+  <label for="event-category">Tipo de evento</label><select id="event-category"><option value="family">Família</option><option value="sport">Prova desportiva</option><option value="training">Treino</option><option value="other">Outro</option></select>
+  <label for="event-location">Local (opcional)</label><input id="event-location" maxlength="100" placeholder="Ex.: Águeda">
+  <label for="event-notes">Notas (opcional)</label><textarea id="event-notes" maxlength="500" rows="3" placeholder="Informações adicionais..."></textarea>
+  <div class="event-form-actions"><button class="calendar-today" id="event-cancel" type="button">Cancelar</button><button class="action" type="submit">Guardar evento</button></div>
+</form>
+</dialog>
 </main></div>
 <dialog id="setup-dialog" style="background:#111a2b;color:#f4f8ff;border:1px solid #36a3ff;border-radius:16px;padding:22px;max-width: min(92vw,460px)">
   <h2 id="setup-title">Configurar integração</h2>
@@ -70,5 +119,74 @@ let items=[];try{items=JSON.parse(localStorage.getItem('znvt-shopping')||'[]')}c
 function render(){list.replaceChildren();items.forEach((item,index)=>{const li=document.createElement('li');const label=document.createElement('span');label.textContent=item.name; if(item.done)label.style.textDecoration='line-through';const done=document.createElement('button');done.className='action';done.type='button';done.textContent=item.done?'Repor':'Comprado';done.addEventListener('click',()=>{items[index].done=!items[index].done;save()});const del=document.createElement('button');del.className='action';del.type='button';del.textContent='Apagar';del.addEventListener('click',()=>{items.splice(index,1);save()});li.append(label,done,del);list.append(li)});empty.hidden=items.length>0;document.getElementById('home-count').textContent=items.length+' produto(s) na lista';}
 function save(){try{localStorage.setItem('znvt-shopping',JSON.stringify(items))}catch(e){}render()}
 form.addEventListener('submit',e=>{e.preventDefault();const name=input.value.trim();if(!name)return;items.push({name,done:false});input.value='';save();input.focus()});render();
+
+/* Calendário local: os eventos ficam guardados neste navegador. */
+(()=>{
+const byId=id=>document.getElementById(id);
+const monthLabel=byId('cal-month-label'),daysBox=byId('calendar-days'),agenda=byId('agenda-events');
+if(!monthLabel||!daysBox)return;
+const today=new Date();today.setHours(0,0,0,0);
+let shown=new Date(today.getFullYear(),today.getMonth(),1),selected=new Date(today);
+let events=[];try{events=JSON.parse(localStorage.getItem('znvt-calendar-events')||'[]');if(!Array.isArray(events))events=[]}catch(e){events=[]}
+let editingId=null;
+const pad=n=>String(n).padStart(2,'0'),key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const labels={family:'Família',sport:'Prova',training:'Treino',other:'Outro'};
+const same=(a,b)=>key(a)===key(b);
+function save(){try{localStorage.setItem('znvt-calendar-events',JSON.stringify(events))}catch(e){alert('Não foi possível guardar mais eventos neste navegador.')}render()}
+function render(){
+monthLabel.textContent=shown.toLocaleDateString('pt-PT',{month:'long',year:'numeric'});
+daysBox.replaceChildren();
+const first=new Date(shown.getFullYear(),shown.getMonth(),1);
+const offset=(first.getDay()+6)%7;
+const start=new Date(first);start.setDate(first.getDate()-offset);
+for(let i=0;i<42;i++){
+const d=new Date(start);d.setDate(start.getDate()+i);
+const cell=document.createElement('button');cell.type='button';cell.className='calendar-day'+(d.getMonth()!==shown.getMonth()?' outside':'')+(same(d,today)?' today':'')+(same(d,selected)?' selected':'');
+const num=document.createElement('span');num.className='day-number';num.textContent=d.getDate();cell.append(num);
+events.filter(e=>e.date===key(d)).sort((a,b)=>(a.time||'').localeCompare(b.time||'')).slice(0,2).forEach(e=>{const tag=document.createElement('span');tag.className='day-event '+e.category;tag.textContent=e.title;cell.append(tag)});
+const count=events.filter(e=>e.date===key(d)).length;if(count>2){const more=document.createElement('span');more.className='day-event';more.textContent='+'+(count-2)+' mais';cell.append(more)}
+cell.addEventListener('click',()=>{selected=d;if(d.getMonth()!==shown.getMonth())shown=new Date(d.getFullYear(),d.getMonth(),1);render()});daysBox.append(cell);
+}
+renderAgenda();
+}
+function renderAgenda(){
+const dayEvents=events.filter(e=>e.date===key(selected)).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
+byId('agenda-title').textContent=selected.toLocaleDateString('pt-PT',{weekday:'long',day:'numeric',month:'long'});
+byId('agenda-subtitle').textContent=dayEvents.length?dayEvents.length+' evento(s) neste dia':'Sem eventos neste dia';
+agenda.replaceChildren();
+if(!dayEvents.length){const p=document.createElement('p');p.className='empty-agenda';p.textContent='Dia livre! Podes adicionar um evento ou uma prova.';agenda.append(p);return}
+dayEvents.forEach(e=>{
+const item=document.createElement('div');item.className='agenda-item';
+const time=document.createElement('div');time.className='agenda-time';time.textContent=e.time||'Dia todo';
+const info=document.createElement('div');info.className='agenda-info';const title=document.createElement('strong');title.textContent=e.title;info.append(title);
+if(e.location||e.notes){const detail=document.createElement('p');detail.textContent=[e.location,e.notes].filter(Boolean).join(' · ');info.append(detail)}
+const tag=document.createElement('span');tag.className='agenda-tag '+e.category;tag.textContent=labels[e.category]||'Outro';
+const actions=document.createElement('div');actions.className='agenda-actions';
+const edit=document.createElement('button');edit.className='calendar-today';edit.type='button';edit.textContent='Editar';edit.addEventListener('click',()=>openEditor(e));
+const del=document.createElement('button');del.className='calendar-today';del.type='button';del.textContent='Apagar';del.addEventListener('click',()=>{if(confirm('Queres apagar este evento?')){events=events.filter(x=>x.id!==e.id);save()}});
+actions.append(edit,del);item.append(time,info,tag,actions);agenda.append(item);
+});
+}
+function openEditor(e){
+editingId=e?e.id:null;byId('event-dialog-title').textContent=e?'Editar evento':'Novo evento';
+byId('event-name').value=e?.title||'';byId('event-date').value=e?.date||key(selected);byId('event-time').value=e?.time||'';
+byId('event-category').value=e?.category||'family';byId('event-location').value=e?.location||'';byId('event-notes').value=e?.notes||'';
+byId('event-dialog').showModal();byId('event-name').focus();
+}
+byId('event-add').addEventListener('click',()=>openEditor(null));
+byId('event-close').addEventListener('click',()=>byId('event-dialog').close());
+byId('event-cancel').addEventListener('click',()=>byId('event-dialog').close());
+byId('event-form').addEventListener('submit',e=>{
+e.preventDefault();const title=byId('event-name').value.trim(),date=byId('event-date').value;if(!title||!date)return;
+const entry={id:editingId||('evt-'+Date.now()+'-'+Math.random().toString(36).slice(2,7)),title,date,time:byId('event-time').value,category:byId('event-category').value,location:byId('event-location').value.trim(),notes:byId('event-notes').value.trim()};
+if(editingId){const index=events.findIndex(x=>x.id===editingId);if(index>=0)events[index]=entry;else events.push(entry)}else events.push(entry);
+selected=parse(date);shown=new Date(selected.getFullYear(),selected.getMonth(),1);byId('event-dialog').close();save();
+});
+byId('cal-prev').addEventListener('click',()=>{shown=new Date(shown.getFullYear(),shown.getMonth()-1,1);render()});
+byId('cal-next').addEventListener('click',()=>{shown=new Date(shown.getFullYear(),shown.getMonth()+1,1);render()});
+byId('cal-today').addEventListener('click',()=>{selected=new Date(today);shown=new Date(today.getFullYear(),today.getMonth(),1);render()});
+render();
+})();
 </script>
 </body></html>
